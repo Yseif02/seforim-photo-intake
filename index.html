@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#e2efff">
+  <link rel="icon" type="image/png" href="./assets/sale-logo-BPaEr4kR.png">
+  <title>Cover Intake · The Seforim Sale</title>
+  <script type="module" crossorigin src="./assets/index-Bu4bbQqz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DzqORlDy.css">
+</head>
+<body>
+  <header class="topbar"><div class="frame">
+    <a class="brand" href="https://theseforimsale.com/">
+      <img src="./assets/sale-logo-BPaEr4kR.png" alt="The Seforim Sale at Yeshiva University">
+    </a>
+  </div></header>
+  <div class="hero"><div class="frame intro">
+    <h1>Cover intake</h1><p>Scan the label you’re putting on the book, then submit a clear cover photo if it needs one.</p>
+  </div></div>
+  <main class="frame staff-layout">
+    <div class="alert" id="setup" role="status" hidden></div>
+    <form class="panel flow" id="access" hidden>
+      <h2>Staff access</h2>
+      <label for="staff-code">Staff access code</label>
+      <input type="password" id="staff-code" autocomplete="off" required>
+      <button class="primary" type="submit">Continue</button>
+    </form>
+    <section class="panel flow" id="scan" hidden aria-labelledby="scan-title">
+      <div class="section-heading">
+        <div class="scan-symbol" aria-hidden="true"><span></span></div>
+        <div><h2 id="scan-title">Find a book</h2><p>Use the barcode on the sale label.</p></div>
+      </div>
+      <button class="primary" id="start-scan" type="button">Scan label</button>
+      <div class="camera" id="camera" hidden>
+        <video id="video" playsinline muted autoplay></video>
+        <div class="camera-target" aria-hidden="true"></div>
+        <button id="stop-scan" type="button">Close camera</button>
+      </div>
+      <details id="manual">
+        <summary>Enter barcode or use a label photo</summary>
+        <form id="lookup" class="manual-form">
+          <label for="barcode">Barcode</label>
+          <div class="inline-control">
+            <input id="barcode" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="96" required>
+            <button type="submit">Look up</button>
+          </div>
+        </form>
+        <label class="button secondary" for="label-photo">Scan from label photo</label>
+        <input type="file" id="label-photo" accept="image/*" capture="environment" class="visually-hidden">
+      </details>
+      <p class="feedback" id="scan-message" role="status"></p>
+    </section>
+    <section class="panel flow" id="product" hidden aria-labelledby="product-title">
+      <div class="product-top">
+        <div><p class="code" id="product-code"></p><h2 id="product-title" dir="auto"></h2></div>
+        <span class="pill" id="product-status"></span>
+      </div>
+      <p id="alternate-title" dir="auto" hidden></p>
+      <p id="edition-details" class="hint" hidden></p>
+      <img id="current-cover" class="current-cover" alt="Current cover" referrerpolicy="no-referrer" hidden>
+      <p class="hint" id="pending-message" hidden></p>
+      <button id="replace" class="secondary" type="button" hidden>Submit a replacement photo</button>
+      <form id="submit-cover" class="flow" hidden>
+        <div>
+          <label for="cover">Front cover photo</label>
+          <p class="hint">Frame the whole front cover and check for glare.</p>
+        </div>
+        <label for="cover" class="button secondary" id="capture-label">Take or choose a photo</label>
+        <input id="cover" type="file" accept="image/*" capture="environment" class="visually-hidden">
+        <img alt="Photo to submit" id="preview" class="cover-preview" hidden>
+        <div class="field"><label for="staff-name">Your name</label>
+          <input id="staff-name" autocomplete="name" maxlength="100" required></div>
+        <button id="upload" class="primary" type="submit" disabled>Upload photo</button>
+        <p id="upload-message" class="feedback" role="status"></p>
+      </form>
+      <button id="next" class="text-button" type="button">Scan another label</button>
+    </section>
+    <section class="panel flow" id="receipt" hidden aria-labelledby="receipt-title">
+      <span class="pill good">Received</span>
+      <h2 id="receipt-title">Photo submitted</h2>
+      <p id="receipt-message" role="status"></p>
+      <button class="primary" type="button" id="receipt-next">Scan another label</button>
+    </section>
+  </main>
+  <footer class="frame footer">The Seforim Sale <span>Photo Operations</span></footer>
+</body>
+</html>
