@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#e2efff">
   <link rel="icon" type="image/png" href="./assets/sale-logo-BPaEr4kR.png">
   <title>Cover Intake · The Seforim Sale</title>
-  <script type="module" crossorigin src="./assets/index-CHXc9d-6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DzqORlDy.css">
+  <script type="module" crossorigin src="./assets/index-a6XIsK2u.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BpPSSxi3.css">
 </head>
 <body>
   <header class="topbar"><div class="frame">
@@ -48,7 +48,7 @@
           </div>
         </form>
         <label class="button secondary" for="label-photo">Scan from label photo</label>
-        <input type="file" id="label-photo" accept="image/*" capture="environment" class="visually-hidden">
+        <input type="file" id="label-photo" accept="image/*" class="visually-hidden">
       </details>
       <p class="feedback" id="scan-message" role="status"></p>
     </section>
@@ -64,11 +64,15 @@
       <button id="replace" class="secondary" type="button" hidden>Submit a replacement photo</button>
       <form id="submit-cover" class="flow" hidden>
         <div>
-          <label for="cover">Front cover photo</label>
+          <p id="cover-heading"><strong>Front cover photo</strong></p>
           <p class="hint">Frame the whole front cover and check for glare.</p>
         </div>
-        <label for="cover" class="button secondary" id="capture-label">Take or choose a photo</label>
-        <input id="cover" type="file" accept="image/*" capture="environment" class="visually-hidden">
+        <div class="photo-actions" role="group" aria-labelledby="cover-heading">
+          <input id="cover-camera" type="file" accept="image/*" capture="environment" class="visually-hidden">
+          <label for="cover-camera" class="button secondary">Take a photo</label>
+          <input id="cover" type="file" accept="image/*" class="visually-hidden">
+          <label for="cover" class="button secondary" id="capture-label">Choose a photo</label>
+        </div>
         <img alt="Photo to submit" id="preview" class="cover-preview" hidden>
         <div class="field"><label for="staff-name">Your name</label>
           <input id="staff-name" autocomplete="name" maxlength="100" required></div>
